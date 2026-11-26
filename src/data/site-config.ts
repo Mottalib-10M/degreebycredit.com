@@ -19,7 +19,7 @@ export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads 
  *  declare ici sans page qui le couvre est une declaration fausse. */
 export const KNOWS_ABOUT: Record<string, string[]> = {"en": ["Per-credit-hour tuition charges reported to IPEDS by US colleges", "Distance education enrollment and fully online student shares", "Eight-year award rates and completion measures of online-heavy institutions", "Institutional accreditors and Title IV eligibility of online colleges", "Median student debt and earnings by institution from College Scorecard"]};
 export const CONTACT_EMAIL = "contact@degreebycredit.com";
-export const THEME_COLOR = '#1D4E89';
+export const THEME_COLOR = '#0A3161';
 export const LOGO_SYMBOL = 'CR';
 export const BING_VERIFY_CODE = '';
 export const GOOGLE_VERIFY_CODE = '';
