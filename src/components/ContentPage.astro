@@ -38,7 +38,7 @@ const chunks: Array<{ html?: string; tool?: ToolDef }> = [];
 for (let i = 0; i < parts.length; i += 3) { chunks.push({ html: parts[i] }); if (parts[i + 1]) chunks.push({ tool: { kind: parts[i + 1], props: parts[i + 2] ? JSON.parse(parts[i + 2]) : undefined } }); }
 ---
 <PageLayout title={page.title} description={page.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: page.nav }]} dateEnHaut={false}>
-  <article>
+  <Fragment slot="bandeau">
     <header class="mb-3">
       <p class="kicker">{groupLabel(page.group)}</p>
       <h1 class="mt-1 text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{page.h1}</h1>
@@ -47,6 +47,8 @@ for (let i = 0; i < parts.length; i += 3) { chunks.push({ html: parts[i] }); if 
     </header>
     {page.avantOutil && <p class="mb-3 rounded-md border-l-4 border-accent-600 bg-accent-50 px-3 py-1 text-sm font-semibold text-navy-900 [&_a]:text-accent-700 [&_a]:underline" set:html={page.avantOutil(h)} />}
     {page.lookup && <div class="mb-3"><CollegeLookup client:load count={NAT.nOnline} showAccreditor={true} /></div>}
+  </Fragment>
+  <article>
     {page.tool && <div data-outil class="mb-4"><Tool tool={page.tool} primary={true} /></div>}
     {page.apresOutil && <div class="mb-4 border-l-4 border-accent-500 bg-accent-50 p-4 text-navy-900 [&_a]:font-medium [&_a]:text-accent-700 [&_a]:underline" set:html={page.apresOutil(h)} />}
     <Clamp text={page.resume(h)} id={`clamp-${page.id}`} lang={lang} class="mb-3" />

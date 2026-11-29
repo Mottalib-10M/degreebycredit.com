@@ -134,17 +134,23 @@ header nav[aria-label] { background:#0A3161 !important; border-bottom:5px solid 
 header nav[aria-label] > div > a, header nav[aria-label] > div > a span, header nav[aria-label] .nav-dropdown-trigger, #mobile-menu-toggle, header nav[aria-label] a:not(#mobile-menu a):not(.nav-dropdown-panel a), header nav[aria-label] button:not(#mobile-menu button) { color:#fff !important; }
 header nav[aria-label] a[class*="border"]:not(#mobile-menu a) { border-color:rgba(255,255,255,.75) !important; }
 header nav[aria-label] img { background:#fff; border-radius:8px; padding:2px; }
+/* Bouton du menu survolé ou ouvert : voile clair sous le texte blanc (hover:bg-navy-50 d'origine = blanc sur blanc). */
+header nav[aria-label] .nav-dropdown-trigger:is(:hover,:focus-visible,[aria-expanded="true"]), header nav[aria-label] > div > div > a:hover { background:rgba(255,255,255,.14) !important; }
 header nav[aria-label] .nav-dropdown-panel, #mobile-menu { background:#fff !important; }
 header nav[aria-label] .nav-dropdown-panel a, #mobile-menu a, #mobile-menu button, #mobile-menu span { color:#0F172A !important; }
 /* Bandeau héros pleine largeur dans la couleur forte */
-main header:has(> h1) { background:#0A3161 !important; box-shadow:0 0 0 100vmax #0A3161; clip-path:inset(-3rem -100vmax 0 -100vmax); margin-bottom:0 !important; padding-top:.25rem !important; padding-bottom:.5rem !important; border:0 !important; }
+/* Un seul conteneur peint (recette « bandeau unique », 2026-11-29) : [data-bandeau] porte fil d'Ariane, titre, chapeau et recherche d'établissement ; ses blocs ne peignent plus rien. */
+main [data-bandeau] { background:#0A3161; padding-bottom:1.25rem; }
+main [data-bandeau] nav[aria-label] :is(a,span,li) { color:#fff !important; }
+main [data-bandeau] nav[aria-label] a { text-decoration:underline; text-decoration-color:rgba(255,255,255,.6); text-underline-offset:3px; }
+main header:has(> h1) { margin-bottom:0 !important; padding-top:.25rem !important; padding-bottom:.5rem !important; border:0 !important; }
 main header:has(> h1) h1, main header:has(> h1) h1 *, main header:has(> h1) p, main header:has(> h1) li, main header:has(> h1) label, main header:has(> h1) small, main header:has(> h1) strong, main header:has(> h1) span:not([class*="bg-"]) { color:#fff !important; }
 main header:has(> h1) h1 { letter-spacing:-0.02em; }
 main header:has(> h1) a { color:#fff !important; text-decoration:underline; text-decoration-color:#FFFFFF; text-decoration-thickness:2px; }
 main header:has(> h1) [class*="bg-"] { color:#0F172A !important; }
-main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) { background:#0A3161 !important; box-shadow:0 0 0 100vmax #0A3161; clip-path:inset(0 -100vmax); margin-top:0 !important; margin-bottom:0 !important; padding-top:.75rem; padding-bottom:.75rem; }
-main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]), main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) *:not(main [class*="bg-"] *):not([class*="bg-"]):not(input):not(select):not(textarea):not(option) { color:#fff !important; }
-main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) a { text-decoration:underline; text-decoration-color:#FFFFFF; }
+main [data-bandeau] header:has(> h1) ~ * { margin-top:0 !important; margin-bottom:0 !important; padding-top:.75rem; padding-bottom:.25rem; }
+main [data-bandeau] header:has(> h1) ~ *, main [data-bandeau] header:has(> h1) ~ * *:not(main [class*="bg-"] *):not([class*="bg-"]):not(input):not(select):not(textarea):not(option) { color:#fff !important; }
+main [data-bandeau] header:has(> h1) ~ * a { text-decoration:underline; text-decoration-color:#FFFFFF; }
 main [data-outil] { background:#0A3161 !important; box-shadow:0 0 0 100vmax #0A3161; clip-path:inset(0 -100vmax); padding-bottom:2.25rem !important; margin-bottom:2.25rem !important; border:0 !important; }
 main [data-outil] [data-chrome]:not([data-chrome] [data-chrome]), main [data-outil][data-chrome] > * { background:#fff !important; border:0 !important; border-top:6px solid #B31942 !important; border-radius:14px !important; }
 main [data-outil][data-chrome] { padding:0 !important; }
@@ -156,6 +162,7 @@ main [data-outil] :is([class*="text-navy-4"],[class*="text-navy-5"],[class*="tex
 /* Chiffres-résultats grands, dans l'accent, sur fond teinté */
 main [aria-live] :is([class*="text-2xl"],[class*="text-3xl"],[class*="text-4xl"]):not([class*="text-white"]), main [data-resultat] :is([class*="text-2xl"],[class*="text-3xl"]) { font-size:2.1rem !important; line-height:1.15 !important; color:#B31942 !important; background:#EEF1F4; border-radius:8px; padding:.05em .3em; }
 /* Sections alternées blanc / teinte */
+/* le bandeau a quitté la colonne : l'alternance reste comptée après le simulateur */
 main [data-outil] ~ :is(div,section):nth-of-type(odd) { background:#DDE2E9; box-shadow:0 0 0 100vmax #DDE2E9; clip-path:inset(0 -100vmax); padding-top:1.5rem; padding-bottom:1.5rem; }
 main .prose h2, main section > h2, main h2.text-2xl { color:#0A3161 !important; border-left:8px solid #B31942; padding-left:.6rem; }
 main h3 { color:#0A3161; }
@@ -171,9 +178,12 @@ main [class*="bg-accent-50/"], main [class*="bg-accent-100/"] { background:#EEF1
 main :is([class*="bg-[#0"],[class*="bg-[#1"],[class*="bg-navy-9"],[class*="bg-navy-8"],[class*="bg-slate-9"],[class*="bg-gray-9"]) a { color:#fff !important; text-decoration-color:currentColor; text-underline-offset:6px; }
 main table thead th { color:#0A3161 !important; border-bottom:0 !important; box-shadow:inset 0 -3px 0 #B31942; background:#EEF1F4; }
 main a[class*="border-accent-"]:not([class~="bg-accent-500"]):not([class~="bg-accent-600"]):not([class~="bg-accent-700"]) { border-color:transparent !important; outline:1px solid #8498B0; outline-offset:0; background:#EEF1F4 !important; color:#0A3161 !important; }
+/* Carte du simulateur bord à bord seulement sur téléphone : sur ordinateur elle dépassait de 16 px le bord du logo et du titre. */
+@media (max-width: 640px) {
 main [data-outil] { margin-left:-1rem !important; margin-right:-1rem !important; padding-left:0 !important; padding-right:0 !important; }
 main [data-outil] > astro-island { display:block; }
 main [data-outil] [data-chrome]:not([data-chrome] [data-chrome]), main [data-outil][data-chrome] > *, main [data-outil] > astro-island > div { border-radius:0 !important; margin-left:0 !important; margin-right:0 !important; }
+}
 /* Pied de page plein sombre */
 footer { background:#061A36 !important; border-top:6px solid #B31942 !important; }
 footer, footer *:not(svg):not(path) { color:#E5E7EB !important; border-color:rgba(255,255,255,.2) !important; }
@@ -182,11 +192,12 @@ footer [class*="bg-"]:not([aria-hidden]) { background:transparent !important; }
 main [data-outil] :is([data-chrome],[data-outil]) :is(p,span,div,strong,output,dd):is([class*="text-3xl"],[class*="text-4xl"],[class*="text-5xl"]):not([class*="text-white"]):not([class*="bg-accent-5"]):not([class*="bg-accent-6"]):not([class*="bg-accent-7"]):not(h1), main [data-outil][data-chrome] :is(p,span,div,strong,output,dd):is([class*="text-3xl"],[class*="text-4xl"],[class*="text-5xl"]):not([class*="text-white"]):not([class*="bg-accent-5"]):not([class*="bg-accent-6"]):not([class*="bg-accent-7"]):not(h1) { color:#B31942 !important; }
 
 /* Bureau : bandeau et bloc d'introduction resserrés, le premier champ reste dans les 461 px (pages à texte d'introduction long). */
-main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) { padding-top:0; padding-bottom:.3rem; }
 @media (min-width: 1024px) { main header:has(> h1) { padding-bottom:.2rem !important; } main [data-outil] { padding-top:.25rem !important; } }
 @media (min-width: 1024px) { main header:has(> h1) h1 { margin-top:0 !important; } main header:has(> h1) h1 + p { margin-top:.25rem !important; } main [data-outil] [data-chrome]:not([data-chrome] [data-chrome]) { padding-top:.75rem !important; } }
 /* Zone du simulateur sur fond clair : sur fond sombre, les champs hors de la carte blanche (pages de cursus) tombaient à 1.3:1 de contraste et une bande blanche coupait le bandeau. La carte garde son bord haut rouge. */
 main [data-outil] { background:transparent !important; box-shadow:none !important; clip-path:none !important; padding-bottom:0 !important; }
 /* Le bandeau descend sous le haut de la carte du simulateur (plus de bande blanche entre les deux) ; pages sans simulateur : air sous le bandeau. */
-main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) { clip-path:inset(0 -100vmax -2.6rem) !important; }
-main header:has(> h1):not(:has(~ [data-outil])) { padding-bottom:1rem !important; margin-bottom:1.25rem !important; }
+main:has([data-outil]) [data-bandeau] { padding-bottom:2.6rem; }
+main [data-bandeau] + div { padding-top:0; }
+main [data-bandeau] + div > [data-outil]:first-child, main [data-bandeau] + div > article > [data-outil]:first-child { position:relative; margin-top:-2.6rem; }
+main:not(:has([data-outil])) [data-bandeau] + div { padding-top:1.25rem; }

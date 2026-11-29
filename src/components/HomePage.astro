@@ -65,12 +65,14 @@ const groups = GROUPS_ORDER.map((g) => ({ g, pages: PAGES.filter((p) => p.group 
 const title = `Online Degree Cost 2026: Prices at ${num(N.nOnline)} Online Colleges`;
 ---
 <PageLayout title={title} description={`Online degree cost from the prices ${num(N.nOnline)} US online colleges report to the federal college survey: your degree, type of school, transfer credits and grants.`} lang={lang} jsonLd={jsonLd} faqs={faqs.map((f, i) => ({ ...f, open: i < 2 }))}>
+  <Fragment slot="bandeau">
   <header class="mb-3">
     <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl">Online degree cost: your degree, credit by credit, at the price colleges report</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg">Online degree cost is the price per credit times the credits you still need. A credit is about one hour of class a week for one term; a bachelor’s degree takes about {num(B120)}. At a public university of your own state, at the typical (median) {m(N.medPub4)} a credit, a bachelor’s comes to about {m(bach.net)} with {num(yearsAtPace)} years of required fees. Nothing you type is sent.</p>
     <p class="mt-1 text-xs text-navy-600">Independent site: not a college, not a lead seller, not affiliated with the U.S. Department of Education or any school named.</p>
   </header>
   <div class="mb-3"><CollegeLookup client:load count={N.nOnline} /></div>
+  </Fragment>
   <div data-outil class="mb-4"><Tool tool={{ kind: 'mini:degree-cost' }} primary={true} /></div>
   <Clamp text={resume} id="clamp-home" lang={lang} class="mb-3" />
   <p class="mb-6 text-sm text-navy-600">Federal files read on {h.read} · {AUTHOR_NAME} · <a href={route('method', lang)} class="underline hover:text-navy-900">How the figures are built</a> · <a href={route('about', lang)} class="underline hover:text-navy-900">Who publishes this site</a></p>
@@ -78,7 +80,7 @@ const title = `Online Degree Cost 2026: Prices at ${num(N.nOnline)} Online Colle
   <section class="not-prose my-8" aria-labelledby="figures-title">
     <h2 id="figures-title" class="text-2xl font-bold text-navy-900">Four numbers from the federal files</h2>
     <dl class="mt-4 grid gap-4 sm:grid-cols-2">
-      {figures.map((f) => <div class="border-l-4 border-accent-600 bg-white pl-4"><dt class="text-2xl font-bold tabular-nums text-navy-900">{f.fig}</dt><dd class="text-navy-700">{f.what}</dd></div>)}
+      {figures.map((f) => <div class="border-l-4 border-accent-600 bg-white py-2 pl-4 pr-4"><dt class="text-2xl font-bold tabular-nums text-navy-900">{f.fig}</dt><dd class="text-navy-700">{f.what}</dd></div>)}
     </dl>
   </section>
 

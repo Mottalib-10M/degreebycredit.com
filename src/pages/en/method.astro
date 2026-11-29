@@ -11,7 +11,7 @@ const { N, m, num, pc } = h;
 const L = (k: SourceKey, t?: string) => `<a href="${P.sources[k].url}" target="_blank" rel="nofollow noopener">${t ?? P.sources[k].label.en}</a>`;
 ---
 <PageLayout title="Degree by Credit Method: IPEDS and Scorecard Files, Limits" description="How Degree by Credit turns the federal IPEDS and College Scorecard files into prices per credit, degree totals and award rates, and what the files leave out." lang={lang} jsonLd={[articleSchema({ title: 'How the figures are built', description: 'Method of Degree by Credit', path: route('method', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path: route('method', lang) }])]} breadcrumbs={[{ label: 'Method' }]}>
-  <header class="mb-6"><p class="kicker">Method</p><h1 class="mt-1 text-3xl font-bold text-navy-900 md:text-4xl">Degree by Credit method: the files, the rules and the limits</h1></header>
+  <header slot="bandeau" class="pb-6"><p class="kicker">Method</p><h1 class="mt-1 text-3xl font-bold text-navy-900 md:text-4xl">Degree by Credit method: the files, the rules and the limits</h1></header>
   <div class="prose prose-slate max-w-none">
     <p>Every table and calculator on Degree by Credit is built from public federal files, downloaded on {displayDate(P.retrieved_at, 'en-US')} without an account or a key, and processed by one script, <code>scripts/build-data.py</code>, which can be run again from scratch. The calculators call one engine of pure functions, tested on every build. No figure is typed into a page. The files are rebuilt by hand when the Department of Education publishes new ones; nothing is fetched while you read, and no update schedule is promised.</p>
 

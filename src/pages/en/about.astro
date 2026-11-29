@@ -11,7 +11,7 @@ const h = helpers(true);
 const n = PAGES.length + 3;
 ---
 <PageLayout title="Degree by Credit: who reads the federal college files" description="Who publishes Degree by Credit, why it prices online degrees from the federal IPEDS and College Scorecard files, not rankings or ads, and what it does not do." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
-  <header class="mb-6"><p class="kicker">About</p><h1 class="mt-1 text-3xl font-bold text-navy-900 md:text-4xl">Who builds the prices on Degree by Credit</h1></header>
+  <header slot="bandeau" class="pb-6"><p class="kicker">About</p><h1 class="mt-1 text-3xl font-bold text-navy-900 md:text-4xl">Who builds the prices on Degree by Credit</h1></header>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><div class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</div><div class="text-navy-700">{AUTHOR_ROLE[lang]}</div></div>
     <p>Degree by Credit is published by Radif Partners, a company that builds free calculators on official data. It is for adults weighing an online degree: a worker with 40 credits from years ago, a parent comparing two programs, a community college student looking at the next step.</p>

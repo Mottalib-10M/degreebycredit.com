@@ -7,7 +7,7 @@ const lang = 'en';
 const code = `<iframe src="${SITE_URL}/embed/degree-cost-calculator/" title="Online degree cost calculator" width="100%" height="760" style="border:0;max-width:900px" loading="lazy"></iframe>`;
 ---
 <PageLayout title="Embed the online degree cost calculator on your own site" description="Show the online degree cost calculator on your site for free: one iframe, prices per credit from the federal IPEDS file, transfer credits, pace and grants, no sign-up." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Embed', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Embed' }]} showAuthor={false}>
-  <header class="mb-6">
+  <header slot="bandeau" class="pb-6">
     <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Embed the online degree cost calculator</h1>
     <p class="mt-3 text-lg text-navy-700">For a library, a workforce board, an employer’s tuition page or an article on going back to school: visitors pick a degree and a type of college, add their credits and grants, and see the total.</p>
   </header>
