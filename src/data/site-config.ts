@@ -10,7 +10,8 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-13';
+/** Date du dernier changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of online degree cost calculators built on the federal IPEDS and College Scorecard files"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads the per-credit-hour charges, distance-education enrollment, award rates, accreditors, Pell shares, debt and earnings that every Title IV college reports to the U.S. Department of Education, and turns them into one question answered in your browser: what will this online degree cost me, credit by credit, at this school, in my state? We are not a college, an accreditor or a lead seller, we recommend no school and we ask for no contact details."};

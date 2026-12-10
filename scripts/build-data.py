@@ -36,6 +36,8 @@ STATES = {
     'RI': 'Rhode Island', 'SC': 'South Carolina', 'SD': 'South Dakota', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah',
     'VT': 'Vermont', 'VA': 'Virginia', 'WA': 'Washington', 'WV': 'West Virginia', 'WI': 'Wisconsin', 'WY': 'Wyoming',
 }
+# Display names that HD2024 still carries under a former name (checked on the college's own site, 2026-12-10).
+NAME_ALIAS = {'154022': 'University of Arizona Global Campus (formerly Ashford University)'}
 
 
 def fetch():
@@ -102,7 +104,7 @@ def main():
         c = ay.get(u, {})
         s = sc.get(u, {})
         rec = {
-            'u': int(u), 'n': h['INSTNM'], 'city': h['CITY'], 'st': h['STABBR'],
+            'u': int(u), 'n': NAME_ALIAS.get(u, h['INSTNM']), 'city': h['CITY'], 'st': h['STABBR'],
             'ctrl': int(h['CONTROL']), 'lvl': int(h['ICLEVEL']), 'cat': ival(h.get('INSTCAT')),
             'tot': ival(a.get('EFDETOT')), 'exc': ival(a.get('EFDEEXC')), 'som': ival(a.get('EFDESOM')),
             'ugTot': ival(ug.get('EFDETOT')), 'ugExc': ival(ug.get('EFDEEXC')),

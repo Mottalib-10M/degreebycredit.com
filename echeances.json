@@ -1,0 +1,5 @@
+[
+  {"page": "/en/method/", "chiffre": "Fichiers IPEDS IC2024_AY (charges 2024-25) et EF2024A_DIST (inscrits automne 2024)", "source": "NCES, IPEDS data center, https://nces.ed.gov/ipeds/datacenter/data/IC2024_AY.zip", "relireLe": "2027-01-15"},
+  {"page": "/en/", "chiffre": "Prix médians par crédit et effectifs à distance (passage au millésime 2024-25)", "source": "NCES, IPEDS IC2024_AY / EF2024A_DIST", "relireLe": "2027-01-15"},
+  {"page": "/en/online-colleges/", "chiffre": "Annuaire HD2025 et fichiers 2024-25", "source": "NCES, IPEDS HD2025.zip", "relireLe": "2027-01-15"}
+]
